@@ -93,10 +93,10 @@ export default function TeamCard({
   return (
     <div
       className={cn(
-        "bg-white border border-[#0a4a29] border-solid",
+        "bg-white border border-[#cfe3d6] border-solid",
         "grid grid-rows-[auto_auto_minmax(0,1fr)] items-start overflow-clip",
         "px-[34px] py-[39px] max-xl:p-[25px]",
-        "relative rounded-[45px] shadow-[0px_5px_0px_0px_#0a4a29]",
+        "relative rounded-[45px] shadow-[var(--shadow-e2)]",
         "shrink-0 gap-[28px] max-md:gap-[20px] w-full",
         className
       )}
@@ -126,7 +126,7 @@ export default function TeamCard({
         </div>
       </div>
       <div className="h-0 relative shrink-0 w-full" data-name="Divider">
-        <div className="absolute inset-[-1px_0_0_0] border-t border-[#0a4a29]"></div>
+        <div className="absolute inset-[-1px_0_0_0] border-t border-[#cfe3d6]"></div>
       </div>
       <p
         className="font-normal leading-[normal] relative shrink-0 text-[18px] text-black max-w-[317px] max-xl:max-w-none whitespace-pre-wrap"

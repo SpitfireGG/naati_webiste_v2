@@ -57,7 +57,7 @@ export default function ServiceCard({
   return (
     <div
       className={cn(
-        "lift border border-[#0a4a29] border-solid flex items-center justify-between gap-[10px] overflow-clip p-[49px] max-xl:p-[35px] relative rounded-[45px] shadow-[0px_5px_0px_0px_#0a4a29] shrink-0 w-full",
+        "lift border border-[#cfe3d6] border-solid flex items-center justify-between gap-[10px] overflow-clip p-[49px] max-xl:p-[35px] relative rounded-[45px] shadow-[var(--shadow-e2)] shrink-0 w-full",
         className
       )}
       style={{ backgroundColor }}

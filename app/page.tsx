@@ -1,3 +1,5 @@
+import AnnouncementBar from "./components/AnnouncementBar";
+import NoticeBoard from "./components/NoticeBoard";
 import NavigationBar from "./components/NavigationBar";
 import Header from "./components/Header";
 import Logotypes from "./components/Logotypes";
@@ -10,13 +12,16 @@ import Process from "./components/Process";
 import Team from "./components/Team";
 import Testimonials from "./components/Testimonials";
 import BlogListing from "./components/BlogListing";
+import FAQ from "./components/FAQ";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 
 export default async function Home() {
   return (
-    <div className="relative max-sm:pt-[30px]">
-      <NavigationBar />
+    <>
+      <AnnouncementBar />
+      <div className="relative pt-[26px] max-sm:pt-[20px]">
+        <NavigationBar />
       <Header className="mt-[70px] max-sm:mt-[40px]" />
       <Logotypes className="mt-[70px] max-sm:mt-[40px]" />
       <HeadingSubheading
@@ -65,6 +70,7 @@ export default async function Home() {
         subheading="Stay updated with the latest study strategies, exam tips, and learning resources"
       />
       <BlogListing className="mt-[80px] max-lg:mt-[60px] max-sm:mt-[40px]" />
+      <FAQ className="mt-[140px] max-lg:mt-[100px] max-sm:mt-[60px]" />
       <HeadingSubheading
         className="mt-[140px] max-lg:mt-[100px] max-sm:mt-[60px]"
         heading="Contact Us"
@@ -73,6 +79,8 @@ export default async function Home() {
       />
       <Contact className="mt-[80px] max-lg:mt-[60px] max-sm:mt-[40px]" />
       <Footer className="mt-[140px] max-lg:mt-[100px] max-sm:mt-[60px]" />
-    </div>
+        <NoticeBoard />
+      </div>
+    </>
   );
 }

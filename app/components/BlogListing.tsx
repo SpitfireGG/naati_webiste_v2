@@ -58,7 +58,7 @@ export default function BlogListing({ className }: { className?: string }) {
           return (
           <div
             key={index}
-            className="lift bg-white border border-[#0a4a29] border-solid rounded-[26px] shadow-[0px_5px_0px_0px_#0a4a29] overflow-hidden flex flex-col"
+            className="lift bg-white border border-[#cfe3d6] border-solid rounded-[26px] shadow-[var(--shadow-e2)] overflow-hidden flex flex-col"
           >
             {/* Cover — typographic panel in the brand triad */}
             <div
