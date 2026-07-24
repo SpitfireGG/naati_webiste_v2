@@ -193,7 +193,7 @@ export default function Testimonials({ className }: { className?: string }) {
     >
       <div
         className={cn(
-          "bg-[#191a23] overflow-clip relative rounded-[45px] size-full",
+          "bg-[#0a4a29] overflow-clip relative rounded-[45px] size-full",
           className
         )}
         data-name="Testimonials block"
@@ -276,7 +276,7 @@ export default function Testimonials({ className }: { className?: string }) {
                   <StarIcon
                     className={cn(
                       "block max-w-none size-full",
-                      index === actualIndex ? "text-[#B9FF66]" : "text-white"
+                      index === actualIndex ? "text-[#50bc7e]" : "text-white"
                     )}
                     width={14}
                     height={14}

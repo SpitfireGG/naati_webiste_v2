@@ -36,16 +36,11 @@ const blogPosts: BlogPost[] = [
   },
 ];
 
-const tagColors: Record<string, string> = {
-  "NAATI CCL": "bg-[#F8D9CB] text-[#C44F2A]",
-  PTE: "bg-[#FAE6BE] text-[#9a6712]",
-  "Study Tips": "bg-[#DFE8D6] text-[#5E7E5C]",
-};
-
-const gradients = [
-  "linear-gradient(135deg, #E1633A, #EFA73A)",
-  "linear-gradient(135deg, #EFA73A, #f3c97a)",
-  "linear-gradient(135deg, #5E7E5C, #9bbf86)",
+/* Brand-triad covers — matches the course-card cover system */
+const covers = [
+  { bg: "#0a4a29", ink: "#ffffff", tagClass: "bg-[#50bc7e] text-[#0a4a29]" },
+  { bg: "#056839", ink: "#ffffff", tagClass: "bg-[#0a4a29] text-white" },
+  { bg: "#e8f6ee", ink: "#0a4a29", tagClass: "bg-[#0a4a29] text-white" },
 ];
 
 export default function BlogListing({ className }: { className?: string }) {
@@ -58,37 +53,44 @@ export default function BlogListing({ className }: { className?: string }) {
       id="blogs"
     >
       <div className="grid grid-cols-3 gap-[40px] max-xl:gap-[30px] max-lg:grid-cols-2 max-md:grid-cols-1">
-        {blogPosts.map((post, index) => (
+        {blogPosts.map((post, index) => {
+          const cover = covers[index % covers.length];
+          return (
           <div
             key={index}
-            className="bg-white border border-[#191a23] border-solid rounded-[45px] shadow-[0px_5px_0px_0px_#191a23] overflow-hidden flex flex-col"
+            className="lift bg-white border border-[#0a4a29] border-solid rounded-[26px] shadow-[0px_5px_0px_0px_#0a4a29] overflow-hidden flex flex-col"
           >
-            {/* Image Placeholder */}
+            {/* Cover — typographic panel in the brand triad */}
             <div
-              className="h-[200px] flex items-center justify-center"
-              style={{ background: gradients[index % gradients.length] }}
+              className="relative h-[170px] overflow-hidden"
+              style={{ backgroundColor: cover.bg }}
             >
               <span
                 className={cn(
-                  "px-[14px] py-[6px] rounded-[7px] font-medium text-[14px] text-white bg-black/20",
+                  "absolute top-[18px] left-[20px] px-[12px] py-[5px] rounded-[7px] font-medium text-[13.5px]",
+                  cover.tagClass
                 )}
               >
                 {post.tag}
               </span>
+              <span
+                className="pointer-events-none absolute -bottom-[12px] left-[16px] select-none text-[72px]/[1] font-medium tracking-[-0.04em] opacity-[0.14]"
+                style={{ color: cover.ink }}
+                aria-hidden
+              >
+                {post.tag.split(" ")[0]}
+              </span>
+              {/* orbit + star motif */}
+              <svg viewBox="0 0 200 90" fill="none" className="absolute right-[-20px] top-[24px] h-[110px] w-auto" aria-hidden>
+                <ellipse cx="110" cy="45" rx="82" ry="30" stroke={cover.ink} strokeOpacity="0.3" strokeWidth="1.5" transform="rotate(-14 110 45)" />
+                <path d="M110 12c2.9 19 12.7 28.8 31.7 31.7-19 2.9-28.8 12.7-31.7 31.7-2.9-19-12.7-28.8-31.7-31.7 19-2.9 28.8-12.7 31.7-31.7Z" fill={cover.bg === "#056839" ? "#ffffff" : cover.bg === "#0a4a29" ? "#50bc7e" : "#056839"} stroke={cover.ink} strokeWidth="1.6" />
+              </svg>
             </div>
 
             {/* Content */}
             <div className="flex flex-col gap-[16px] p-[34px] max-xl:p-[25px] flex-1">
               {/* Meta */}
-              <div className="flex items-center gap-[10px] text-[14px] text-[#898989]">
-                <span
-                  className={cn(
-                    "px-[10px] py-[4px] rounded-[7px] font-medium text-[12px]",
-                    tagColors[post.tag] || "bg-[#F3F3F3] text-[#191a23]"
-                  )}
-                >
-                  {post.tag}
-                </span>
+              <div className="flex items-center gap-[10px] text-[14px] text-[#58645c]">
                 <span>{post.date}</span>
                 <span>·</span>
                 <span>{post.readTime}</span>
@@ -98,7 +100,7 @@ export default function BlogListing({ className }: { className?: string }) {
                 {post.title}
               </h3>
 
-              <p className="font-normal text-[16px] leading-[normal] text-[#898989]">
+              <p className="font-normal text-[16px] leading-[normal] text-[#58645c]">
                 {post.excerpt}
               </p>
 
@@ -108,13 +110,14 @@ export default function BlogListing({ className }: { className?: string }) {
               </div>
             </div>
           </div>
-        ))}
+          );
+        })}
       </div>
 
       <div className="flex justify-center mt-[40px]">
         <a
           href="#"
-          className="flex items-center gap-[10px] font-medium text-[20px] text-black no-underline hover:text-[#C44F2A] transition-colors"
+          className="flex items-center gap-[10px] font-medium text-[20px] text-[#0a4a29] no-underline transition-colors hover:opacity-70"
         >
           View all articles
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

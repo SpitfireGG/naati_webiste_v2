@@ -52,7 +52,7 @@ function PersonPicture({
         <rect
           width="98"
           height="98"
-          fill="#B9FF66"
+          fill="#50bc7e"
           style={{ mixBlendMode: "multiply" }}
         />
       </g>
@@ -70,14 +70,14 @@ function SocialIcon() {
       xmlns="http://www.w3.org/2000/svg"
     >
       <circle cx="17" cy="17" r="17" fill="black" />
-      <path d="M9.31776 25H12.8131V13.6844H9.31776V25Z" fill="#B9FF66" />
+      <path d="M9.31776 25H12.8131V13.6844H9.31776V25Z" fill="#50bc7e" />
       <path
         d="M9 10.0719C9 11.1875 9.90031 12.0906 11.0654 12.0906C12.1776 12.0906 13.0779 11.1875 13.0779 10.0719C13.0779 8.95625 12.1776 8 11.0654 8C9.90031 8 9 8.95625 9 10.0719Z"
-        fill="#B9FF66"
+        fill="#50bc7e"
       />
       <path
         d="M22.4517 25H26V18.7844C26 15.7562 25.3115 13.3656 21.7632 13.3656C20.0685 13.3656 18.9034 14.3219 18.4268 15.225H18.3738V13.6844H15.0374V25H18.5327V19.4219C18.5327 17.9344 18.7975 16.5 20.6511 16.5C22.4517 16.5 22.4517 18.2 22.4517 19.475V25Z"
-        fill="#B9FF66"
+        fill="#50bc7e"
       />
     </svg>
   );
@@ -93,10 +93,10 @@ export default function TeamCard({
   return (
     <div
       className={cn(
-        "bg-white border border-[#191a23] border-solid",
+        "bg-white border border-[#0a4a29] border-solid",
         "grid grid-rows-[auto_auto_minmax(0,1fr)] items-start overflow-clip",
         "px-[34px] py-[39px] max-xl:p-[25px]",
-        "relative rounded-[45px] shadow-[0px_5px_0px_0px_#191a23]",
+        "relative rounded-[45px] shadow-[0px_5px_0px_0px_#0a4a29]",
         "shrink-0 gap-[28px] max-md:gap-[20px] w-full",
         className
       )}
@@ -126,7 +126,7 @@ export default function TeamCard({
         </div>
       </div>
       <div className="h-0 relative shrink-0 w-full" data-name="Divider">
-        <div className="absolute inset-[-1px_0_0_0] border-t border-[#191a23]"></div>
+        <div className="absolute inset-[-1px_0_0_0] border-t border-[#0a4a29]"></div>
       </div>
       <p
         className="font-normal leading-[normal] relative shrink-0 text-[18px] text-black max-w-[317px] max-xl:max-w-none whitespace-pre-wrap"

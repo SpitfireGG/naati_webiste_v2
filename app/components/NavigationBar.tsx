@@ -32,12 +32,12 @@ export default function NavigationBar() {
         className="flex items-center gap-[12px] overflow-clip px-0 py-[10px] relative max-md:w-full"
         aria-label="Home"
       >
-        <Logo className="h-[86px] relative shrink-0 w-[100px] max-md:w-[100px] max-md:h-[30px]" />
-        <span className="font-medium text-[22px] leading-[normal] text-black shrink-0 max-md:text-[18px]">
+        <Logo className="h-[52px] relative shrink-0 w-[60px] max-md:h-[38px] max-md:w-[44px]" />
+        <span className="font-medium text-[19px] leading-[normal] text-[#0a4a29] shrink-0 max-md:text-[17px]">
           NAATI EXCELLENCE
         </span>
       </Link>
-      <div className="flex gap-[40px] items-center justify-center relative shrink-0 max-xl:hidden">
+      <div className="flex gap-[36px] items-center justify-center relative shrink-0 max-xl:hidden">
         {navLinks.map(({ href, label }, index) => (
           <Link
             key={index}
@@ -50,29 +50,20 @@ export default function NavigationBar() {
                 }
               }
             }}
-            className="font-normal leading-[28px] relative shrink-0 text-[20px] text-black ml-px"
+            className="group relative font-normal leading-[28px] shrink-0 text-[17px] text-[#0a4a29] ml-px"
           >
             {label}
+            <span className="absolute -bottom-[4px] left-0 h-[2px] w-0 rounded-full bg-[#056839] transition-all duration-300 group-hover:w-full" />
           </Link>
         ))}
         <Button
-          href="#contact"
+          href="#courses"
           variant="secondary"
-          className="py-[18px] px-[34px]"
+          className="py-[14px] px-[28px] text-[17px]"
           onClick={() => {
-            const href = "#contact";
-            if (href.startsWith("#")) {
-              const form = document.getElementById(
-                "contact-form",
-              ) as HTMLFormElement;
-              const inputs = form?.elements?.namedItem?.("formType");
-              if (inputs && "value" in inputs) {
-                inputs.value = "get-quote";
-              }
-              const element = document.querySelector(href);
-              if (element) {
-                element.scrollIntoView({ behavior: "smooth" });
-              }
+            const element = document.querySelector("#courses");
+            if (element) {
+              element.scrollIntoView({ behavior: "smooth" });
             }
           }}
         >

@@ -1,10 +1,37 @@
 "use client";
 
 import { cn } from "@/app/lib/utils";
-import ContactIllustration from "@/app/assets/illustrations/contact.svg";
 import Button from "./Button";
 import InputRadio from "./InputRadio";
 import InputText from "./InputText";
+
+/* Quiet orbit/star composition in the brand motif — replaces the broken SVG. */
+function ContactDecoration() {
+  return (
+    <div className="relative h-full w-full" aria-hidden>
+      <svg
+        viewBox="0 0 340 560"
+        fill="none"
+        className="absolute right-[-90px] top-1/2 h-[520px] w-auto -translate-y-1/2 overflow-visible"
+      >
+        <ellipse cx="230" cy="280" rx="190" ry="72" stroke="#0a4a29" strokeOpacity="0.3" strokeWidth="1.6" transform="rotate(-18 230 280)" />
+        <ellipse cx="232" cy="284" rx="156" ry="56" stroke="#0a4a29" strokeOpacity="0.18" strokeWidth="1.4" transform="rotate(-18 232 284)" />
+        <path
+          d="M230 140c5 33 22 50 55 55-33 5-50 22-55 55-5-33-22-50-55-55 33-5 50-22 55-55Z"
+          fill="#0a4a29"
+        />
+        <path
+          d="M150 330c3 20 13.5 30.5 33.5 33.5-20 3-30.5 13.5-33.5 33.5-3-20-13.5-30.5-33.5-33.5 20-3 30.5-13.5 33.5-33.5Z"
+          fill="#056839"
+          stroke="#0a4a29"
+          strokeWidth="1.6"
+        />
+      </svg>
+      <span className="orb-brand absolute right-[40px] top-[16%] block h-12 w-12 rounded-full" />
+      <span className="orb-ink absolute bottom-[18%] right-[130px] block h-7 w-7 rounded-full" />
+    </div>
+  );
+}
 
 type ContactProps = {
   className?: string;
@@ -24,7 +51,7 @@ export default function Contact({ className }: ContactProps) {
       )}
       id="contact"
     >
-      <div className="bg-[#f3f3f3] flex gap-[28px] pb-[80px] pt-[60px] max-xl:py-[50px] max-sm:py-[30px] pl-[100px] max-xl:pl-[60px] max-lg:px-[40px] max-sm:px-[30px] relative rounded-[45px] shrink-0 w-full overflow-hidden">
+      <div className="bg-[#e8f6ee] flex gap-[28px] pb-[80px] pt-[60px] max-xl:py-[50px] max-sm:py-[30px] pl-[100px] max-xl:pl-[60px] max-lg:px-[40px] max-sm:px-[30px] relative rounded-[45px] shrink-0 w-full overflow-hidden">
         <form
           onSubmit={handleSubmit}
           className="flex flex-col gap-[39px] w-full relative flex-1 z-10"
@@ -94,15 +121,9 @@ export default function Contact({ className }: ContactProps) {
           </Button>
         </form>
 
-        {/* Illustration */}
+        {/* Decoration */}
         <div className="relative flex-1 max-lg:hidden" data-name="Illustration">
-          <div className="absolute top-[2px] right-0 -bottom-[18px] w-full max-w-[367px] flex items-start justify-start">
-            <ContactIllustration
-              className="block max-w-[200%] h-full w-auto absolute top-0 left-0 bottom-0"
-              width={692}
-              height={649}
-            />
-          </div>
+          <ContactDecoration />
         </div>
       </div>
     </div>

@@ -12,7 +12,7 @@ export default function Attribution({ className }: { className?: string }) {
         className={cn(
           "bg-[#292a32] text-white flex gap-x-[20px] gap-y-[10px] max-lg:flex-wrap justify-center items-center relative",
           "px-[20px] py-[15px]",
-          "[&_a]:text-[#b9ff66] [&_a]:font-medium [&_a]:decoration-solid [&_a]:decoration-[#b9ff66] [&_a]:hover:text-[#cfff7f]"
+          "[&_a]:text-[#50bc7e] [&_a]:font-medium [&_a]:decoration-solid [&_a]:decoration-[#50bc7e] [&_a]:hover:text-[#b9f5ea]"
         )}
       >
         <p>

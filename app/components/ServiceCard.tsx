@@ -1,47 +1,24 @@
 import { cn } from "@/app/lib/utils";
 import LearnMoreLink from "./LearnMoreLink";
 import Heading, { type HeadingVariant } from "./Heading";
-import type { StaticImageData } from "next/image";
-import Image from "next/image";
 
-type LearnMoreLinkVariant =
-  | "White"
-  | "White2"
-  | "Black"
-  | "Black2"
-  | "Green"
-  | "Green2"
-  | "SimpleGreen"
-  | "SimpleWhite"
-  | "SimpleBlack";
+type LearnMoreLinkVariant = "White" | "Black";
 
 export type CardVariant = "Grey" | "Green" | "DarkWhite" | "DarkGreen";
-
-export type IllustrationStyle = {
-  containerHeight: number;
-  backgroundSize: { width: number; height: number };
-  backgroundPosition?: { x: number; y: number };
-  transform?: string;
-};
 
 type ServiceCardProps = {
   lines: string[];
   cardVariant: CardVariant;
-  illustrationSrc: StaticImageData;
-  illustrationAlt: string;
-  illustrationStyle: IllustrationStyle;
+  glyph: React.ReactNode;
   className?: string;
 };
 
 export default function ServiceCard({
   lines,
   cardVariant,
-  illustrationSrc,
-  illustrationAlt,
-  illustrationStyle,
+  glyph,
   className,
 }: ServiceCardProps) {
-  // Determine card styling based on variant
   const getCardStyles = (): {
     backgroundColor: string;
     headingVariant: HeadingVariant;
@@ -50,25 +27,25 @@ export default function ServiceCard({
     switch (cardVariant) {
       case "Grey":
         return {
-          backgroundColor: "#f3f3f3",
+          backgroundColor: "#e8f6ee",
           headingVariant: "Green",
           linkVariant: "Black",
         };
       case "Green":
         return {
-          backgroundColor: "#b9ff66",
+          backgroundColor: "#056839",
           headingVariant: "White",
-          linkVariant: "Black",
+          linkVariant: "White",
         };
       case "DarkWhite":
         return {
-          backgroundColor: "#191a23",
+          backgroundColor: "#0a4a29",
           headingVariant: "White",
           linkVariant: "White",
         };
       case "DarkGreen":
         return {
-          backgroundColor: "#191a23",
+          backgroundColor: "#0a4a29",
           headingVariant: "Green",
           linkVariant: "White",
         };
@@ -80,7 +57,7 @@ export default function ServiceCard({
   return (
     <div
       className={cn(
-        "border border-[#191a23] border-solid flex items-center justify-between gap-[10px] overflow-clip p-[49px] max-xl:p-[35px] relative rounded-[45px] shadow-[0px_5px_0px_0px_#191a23] shrink-0 w-full",
+        "lift border border-[#0a4a29] border-solid flex items-center justify-between gap-[10px] overflow-clip p-[49px] max-xl:p-[35px] relative rounded-[45px] shadow-[0px_5px_0px_0px_#0a4a29] shrink-0 w-full",
         className
       )}
       style={{ backgroundColor }}
@@ -99,28 +76,10 @@ export default function ServiceCard({
         <LearnMoreLink variant={linkVariant} />
       </div>
       <div
-        className="relative shrink-0 overflow-hidden flex-1 h-auto max-w-[210px]"
+        className="relative shrink-0 flex-1 max-w-[230px] max-sm:max-w-[180px] self-center"
         data-name="Illustration"
-        style={{
-          aspectRatio: `210 / ${illustrationStyle.containerHeight}`,
-        }}
       >
-        <Image
-          src={illustrationSrc}
-          alt={illustrationAlt}
-          className="absolute max-w-none max-h-none"
-          style={{
-            width: illustrationStyle.backgroundSize.width + "%",
-            height: illustrationStyle.backgroundSize.height + "%",
-            left:
-              (illustrationStyle.backgroundPosition?.x ??
-                50 - illustrationStyle.backgroundSize.width / 2) + "%",
-            top:
-              (illustrationStyle.backgroundPosition?.y ??
-                50 - illustrationStyle.backgroundSize.height / 2) + "%",
-            transform: illustrationStyle.transform,
-          }}
-        />
+        {glyph}
       </div>
     </div>
   );

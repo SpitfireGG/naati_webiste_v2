@@ -72,7 +72,7 @@ export default function LearnMoreLink({
   const getCircleFill = () => {
     if (isSimple) return "none";
     if (variant === "Black") return "#000000";
-    if (variant === "Green" || variant === "Green2") return "#B9FF66";
+    if (variant === "Green" || variant === "Green2") return "#0E7C86";
     return "#FFFFFF";
   };
 
@@ -83,7 +83,7 @@ export default function LearnMoreLink({
       variant === "White2" ||
       variant === "SimpleGreen"
     )
-      return "#B9FF66";
+      return "#50BC7E";
     if (variant === "Green2" || variant === "SimpleWhite") return "#FFFFFF";
     return "#000000";
   };
@@ -104,7 +104,7 @@ export default function LearnMoreLink({
       variant === "SimpleBlack"
     )
       return "text-black";
-    if (variant === "SimpleGreen") return "text-[#b9ff66]";
+    if (variant === "SimpleGreen") return "text-[#50bc7e]";
     return "text-black";
   };
 

@@ -43,7 +43,7 @@ export default function InputRadio({
           <div className="bg-white border border-black border-solid rounded-full size-full flex items-center justify-center">
             <div
               className={cn(
-                "bg-[#B9FF66] rounded-full size-[16px] transition-all duration-300 ease-in-out",
+                "bg-[#056839] rounded-full size-[16px] transition-all duration-300 ease-in-out",
                 "scale-50 opacity-0"
               )}
             />

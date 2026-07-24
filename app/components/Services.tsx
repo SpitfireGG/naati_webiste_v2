@@ -1,86 +1,58 @@
 import { cn } from "@/app/lib/utils";
-import ServiceCard, {
-  type CardVariant,
-  type IllustrationStyle,
-} from "./ServiceCard";
-import type { StaticImageData } from "next/image";
-import imgSEO from "@/app/assets/illustrations/services/tokyo-magnifier-web-search-with-elements-2.png";
-import imgPPC from "@/app/assets/illustrations/services/tokyo-selecting-a-value-in-the-browser-window-1.png";
-import imgSocialMedia from "@/app/assets/illustrations/services/tokyo-browser-window-with-emoticon-likes-and-stars-around-2.png";
-import imgEmail from "@/app/assets/illustrations/services/tokyo-sending-messages-from-one-place-to-another-1.png";
-import imgContent from "@/app/assets/illustrations/services/coding.png";
-import imgAnalytics from "@/app/assets/illustrations/services/tokyo-volumetric-analytics-of-different-types-in-web-browsers-2.png";
+import ServiceCard, { type CardVariant } from "./ServiceCard";
+import {
+  GlyphInterpreting,
+  GlyphTestPrep,
+  GlyphLanguages,
+  GlyphCoding,
+  GlyphDesign,
+  GlyphBusiness,
+} from "./CategoryGlyphs";
+
+/* Stroke/accent pairs per card background:
+   light grey → ink strokes, teal accent
+   teal       → white strokes, spark accent
+   dark       → white strokes, spark accent          */
+const onGrey = { ink: "#0a4a29", accent: "#056839" };
+const onLime = { ink: "#ffffff", accent: "#50bc7e" };
+const onDark = { ink: "#ffffff", accent: "#50bc7e" };
 
 type ServiceItem = {
   lines: string[];
   cardVariant: CardVariant;
-  illustrationSrc: StaticImageData;
-  illustrationAlt: string;
-  illustrationStyle: IllustrationStyle;
+  glyph: React.ReactNode;
 };
 
 const services: ServiceItem[] = [
   {
     lines: ["NAATI CCL", "Preparation"],
     cardVariant: "Grey",
-    illustrationSrc: imgSEO,
-    illustrationAlt: "NAATI CCL Preparation illustration",
-    illustrationStyle: {
-      containerHeight: 170,
-      backgroundSize: { width: 148.84, height: 183.86 },
-    },
+    glyph: <GlyphInterpreting {...onGrey} className="w-full h-auto" />,
   },
   {
     lines: ["PTE & IELTS", "Test Prep"],
     cardVariant: "Green",
-    illustrationSrc: imgPPC,
-    illustrationAlt: "PTE & IELTS Test Prep illustration",
-    illustrationStyle: {
-      containerHeight: 147.624,
-      backgroundSize: { width: 126.73, height: 180.28 },
-    },
+    glyph: <GlyphTestPrep {...onLime} className="w-full h-auto" />,
   },
   {
     lines: ["Languages &", "Culture"],
     cardVariant: "DarkWhite",
-    illustrationSrc: imgEmail,
-    illustrationAlt: "Languages & Culture illustration",
-    illustrationStyle: {
-      containerHeight: 192.68,
-      backgroundSize: { width: 140.67, height: 153.3 },
-      backgroundPosition: { x: 59 - 75.7, y: 50 - 76.6 },
-      transform: "scaleX(-1)",
-    },
+    glyph: <GlyphLanguages {...onDark} className="w-full h-auto" />,
   },
   {
     lines: ["Technology &", "Coding"],
     cardVariant: "Grey",
-    illustrationSrc: imgContent,
-    illustrationAlt: "Technology & Coding illustration",
-    illustrationStyle: {
-      containerHeight: 195.915,
-      backgroundSize: { width: 132.08, height: 141.26 },
-    },
+    glyph: <GlyphCoding {...onGrey} className="w-full h-auto" />,
   },
   {
     lines: ["Design &", "Creative"],
     cardVariant: "Green",
-    illustrationSrc: imgSocialMedia,
-    illustrationAlt: "Design & Creative illustration",
-    illustrationStyle: {
-      containerHeight: 210,
-      backgroundSize: { width: 141.44, height: 141.44 },
-    },
+    glyph: <GlyphDesign {...onLime} className="w-full h-auto" />,
   },
   {
     lines: ["Business &", "Finance"],
     cardVariant: "DarkGreen",
-    illustrationSrc: imgAnalytics,
-    illustrationAlt: "Languages & Culture illustration",
-    illustrationStyle: {
-      containerHeight: 170,
-      backgroundSize: { width: 108.36, height: 134.02 },
-    },
+    glyph: <GlyphBusiness {...onDark} className="w-full h-auto" />,
   },
 ];
 

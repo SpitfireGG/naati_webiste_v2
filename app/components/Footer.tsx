@@ -18,19 +18,24 @@ export default function Footer({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "flex flex-col items-start px-[100px] pr-[99px] max-xl:px-[60px] max-sm:px-[30px] py-0 relative w-full max-w-[1440px] mx-auto",
+        "flex flex-col items-start py-0 relative w-full",
         className
       )}
     >
       <div
         className={cn(
-          "bg-[#191a23] flex flex-col items-start relative rounded-tl-[45px] rounded-tr-[45px] shrink-0 w-full",
-          "gap-[50px] max-lg:gap-[40px] max-md:gap-[30px]",
-          "px-[60px] max-lg:px-[40px] max-md:px-[30px]",
+          "bg-[#0a4a29] flex flex-col items-center relative rounded-tl-[45px] rounded-tr-[45px] shrink-0 w-full",
           "pb-[50px] pt-[55px] max-lg:pb-[40px] max-lg:pt-[40px] max-md:pb-[30px] max-md:pt-[40px]"
         )}
       >
-        <div className="flex flex-col gap-[66px] max-lg:gap-[40px] items-start relative w-full">
+        <div
+          className={cn(
+            "flex flex-col items-start w-full max-w-[1440px] mx-auto",
+            "gap-[50px] max-lg:gap-[40px] max-md:gap-[30px]",
+            "px-[100px] max-xl:px-[60px] max-sm:px-[30px]"
+          )}
+        >
+          <div className="flex flex-col gap-[66px] max-lg:gap-[40px] items-start relative w-full">
           {/* Top section: Logo, Navigation, Social Icons */}
           <div className="flex justify-between items-center relative w-full gap-[20px] max-lg:flex-wrap">
             {/* Logo with white fill */}
@@ -90,8 +95,8 @@ export default function Footer({ className }: { className?: string }) {
             {/* Contact Information */}
             <div className="flex flex-col gap-[27px] items-start relative flex-2 max-lg:flex-3">
               <div className="flex flex-col items-start relative">
-                <div className="bg-[#b9ff66] flex flex-col items-start px-[7px] py-0 relative rounded-[7px]">
-                  <p className="font-medium leading-[normal] relative shrink-0 text-[20px] text-black">
+                <div className="bg-[#056839] flex flex-col items-start px-[7px] py-0 relative rounded-[7px]">
+                  <p className="font-medium leading-[normal] relative shrink-0 text-[20px] text-white">
                     Contact us:
                   </p>
                 </div>
@@ -139,6 +144,7 @@ export default function Footer({ className }: { className?: string }) {
               Terms & Conditions
             </Link>
           </div>
+        </div>
         </div>
       </div>
     </div>

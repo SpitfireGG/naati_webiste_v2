@@ -22,15 +22,15 @@ export default function Heading({
 
   // Determine background color based on variant
   const getBackgroundColor = () => {
-    if (variant === "Green") return "#b9ff66";
+    if (variant === "Green") return "#056839"; // teal brand pill
     if (variant === "White") return "#ffffff";
-    return "#191a23"; // Black variant
+    return "#0a4a29"; // Black variant
   };
 
   // Determine text color based on variant
   const getTextColor = () => {
-    if (variant === "Black") return "#ffffff";
-    return "#000000"; // Green and White variants use black text
+    if (variant === "White") return "#000000"; // white pill → ink text
+    return "#ffffff"; // teal + ink pills → white text
   };
 
   const backgroundColor = getBackgroundColor();

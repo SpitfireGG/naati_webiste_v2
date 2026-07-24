@@ -64,7 +64,7 @@ export default function Logotypes({ className }: { className?: string }) {
 
       {/* Top label */}
       <div className="text-center mb-[28px]">
-        <p className="font-normal text-[16px] text-[#898989]">
+        <p className="font-normal text-[16px] text-[#58645c]">
           Learners from{" "}
           <span className="font-medium text-black">30+ countries</span> are
           building their future with NAATI EXCELLENCE ACADEMY

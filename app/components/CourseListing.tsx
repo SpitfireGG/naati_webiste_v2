@@ -3,8 +3,17 @@
 import { useState } from "react";
 import { cn } from "@/app/lib/utils";
 import Button from "./Button";
+import {
+  GlyphInterpreting,
+  GlyphTestPrep,
+  GlyphLanguages,
+  GlyphCoding,
+  GlyphDesign,
+  GlyphBusiness,
+} from "./CategoryGlyphs";
 
 type CourseCategory = "all" | "test" | "lang" | "tech" | "biz" | "design";
+type CoverTone = "dark" | "lime" | "grey";
 
 type CourseItem = {
   category: CourseCategory;
@@ -15,6 +24,8 @@ type CourseItem = {
   rating: number;
   price: string;
   originalPrice: string;
+  tone: CoverTone;
+  glyph: "interpreting" | "test" | "languages" | "coding" | "design" | "business";
 };
 
 const categories: { key: CourseCategory; label: string }[] = [
@@ -36,6 +47,8 @@ const courses: CourseItem[] = [
     rating: 4.9,
     price: "$249",
     originalPrice: "$390",
+    tone: "dark",
+    glyph: "interpreting",
   },
   {
     category: "test",
@@ -46,6 +59,8 @@ const courses: CourseItem[] = [
     rating: 4.8,
     price: "$199",
     originalPrice: "$320",
+    tone: "lime",
+    glyph: "test",
   },
   {
     category: "tech",
@@ -56,6 +71,8 @@ const courses: CourseItem[] = [
     rating: 4.9,
     price: "$349",
     originalPrice: "$520",
+    tone: "grey",
+    glyph: "coding",
   },
   {
     category: "biz",
@@ -66,6 +83,8 @@ const courses: CourseItem[] = [
     rating: 4.7,
     price: "$179",
     originalPrice: "$260",
+    tone: "lime",
+    glyph: "business",
   },
   {
     category: "lang",
@@ -76,6 +95,8 @@ const courses: CourseItem[] = [
     rating: 4.8,
     price: "$159",
     originalPrice: "$240",
+    tone: "grey",
+    glyph: "languages",
   },
   {
     category: "design",
@@ -86,6 +107,8 @@ const courses: CourseItem[] = [
     rating: 4.9,
     price: "$289",
     originalPrice: "$430",
+    tone: "dark",
+    glyph: "design",
   },
   {
     category: "test",
@@ -96,6 +119,8 @@ const courses: CourseItem[] = [
     rating: 4.8,
     price: "$189",
     originalPrice: "$300",
+    tone: "grey",
+    glyph: "test",
   },
   {
     category: "biz",
@@ -106,12 +131,48 @@ const courses: CourseItem[] = [
     rating: 4.7,
     price: "$229",
     originalPrice: "$340",
+    tone: "dark",
+    glyph: "business",
   },
 ];
 
-function StarIcon() {
+/* Cover palette per tone — strictly the brand triad */
+const tones: Record<
+  CoverTone,
+  { bg: string; ink: string; accent: string; tagClass: string }
+> = {
+  dark: {
+    bg: "#0a4a29",
+    ink: "#ffffff",
+    accent: "#50bc7e",
+    tagClass: "bg-[#50bc7e] text-[#0a4a29]",
+  },
+  lime: {
+    bg: "#056839",
+    ink: "#ffffff",
+    accent: "#50bc7e",
+    tagClass: "bg-[#0a4a29] text-white",
+  },
+  grey: {
+    bg: "#e8f6ee",
+    ink: "#0a4a29",
+    accent: "#056839",
+    tagClass: "bg-[#0a4a29] text-white",
+  },
+};
+
+const glyphMap = {
+  interpreting: GlyphInterpreting,
+  test: GlyphTestPrep,
+  languages: GlyphLanguages,
+  coding: GlyphCoding,
+  design: GlyphDesign,
+  business: GlyphBusiness,
+} as const;
+
+function StarIcon({ className = "" }: { className?: string }) {
   return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="#EFA73A">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" className={className}>
       <path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.4L12 16.9 5.9 19.4 7.4 13l-5-4.4 6.6-.6L12 2Z" />
     </svg>
   );
@@ -135,40 +196,13 @@ function BookIcon() {
   );
 }
 
-function HeartIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="#E1633A">
-      <path d="M12 21S4 14.5 4 8.8A4.8 4.8 0 0112 6a4.8 4.8 0 018 2.8C20 14.5 12 21 12 21Z" />
-    </svg>
-  );
-}
-
 function ArrowIcon() {
   return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <path d="M5 12h14M12 5l7 7-7 7" />
     </svg>
   );
 }
-
-const tagColors: Record<string, string> = {
-  "NAATI CCL": "bg-[#F8D9CB] text-[#C44F2A]",
-  PTE: "bg-[#FAE6BE] text-[#9a6712]",
-  Coding: "bg-[#DFE8D6] text-[#5E7E5C]",
-  Finance: "bg-[#F8D9CB] text-[#C44F2A]",
-  Languages: "bg-[#FAE6BE] text-[#9a6712]",
-  Creative: "bg-[#DFE8D6] text-[#5E7E5C]",
-  IELTS: "bg-[#F8D9CB] text-[#C44F2A]",
-  Business: "bg-[#FAE6BE] text-[#9a6712]",
-};
-
-const gradients: Record<string, string> = {
-  lang: "linear-gradient(135deg, #E1633A, #EFA73A)",
-  test: "linear-gradient(135deg, #EFA73A, #f3c97a)",
-  tech: "linear-gradient(135deg, #5E7E5C, #9bbf86)",
-  biz: "linear-gradient(135deg, #7A6557, #caa98f)",
-  design: "linear-gradient(135deg, #5E7E5C, #7fa07c)",
-};
 
 export default function CourseListing({ className }: { className?: string }) {
   const [activeCategory, setActiveCategory] = useState<CourseCategory>("all");
@@ -181,22 +215,28 @@ export default function CourseListing({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "px-[100px] max-xl:px-[60px] max-sm:px-[30px] scroll-mt-[40px]",
+        "w-full max-w-[1440px] mx-auto px-[100px] max-xl:px-[60px] max-sm:px-[30px] scroll-mt-[40px]",
         className
       )}
       id="courses"
     >
-      {/* Tabs */}
-      <div className="flex gap-[12px] items-center justify-center flex-wrap mb-[40px]">
+      {/* Filter tabs */}
+      <div
+        role="tablist"
+        aria-label="Course categories"
+        className="flex gap-[10px] items-center justify-center flex-wrap mb-[48px] max-sm:mb-[32px]"
+      >
         {categories.map((cat) => (
           <button
             key={cat.key}
+            role="tab"
+            aria-selected={activeCategory === cat.key}
             onClick={() => setActiveCategory(cat.key)}
             className={cn(
-              "border border-[#191a23] border-solid rounded-[14px] px-[25px] py-[10px] font-medium text-[18px] text-black transition-colors cursor-pointer",
+              "border border-[#0a4a29] border-solid rounded-[14px] px-[22px] py-[9px] font-medium text-[16px] transition-all duration-300 cursor-pointer",
               activeCategory === cat.key
-                ? "bg-[#191a23] text-white"
-                : "bg-transparent hover:bg-[#f5f5f5]"
+                ? "bg-[#0a4a29] text-[#50bc7e] shadow-[0px_3px_0px_0px_#0a4a29]"
+                : "bg-transparent text-[#0a4a29] hover:bg-[#e8f6ee]"
             )}
           >
             {cat.label}
@@ -204,70 +244,83 @@ export default function CourseListing({ className }: { className?: string }) {
         ))}
       </div>
 
-      {/* Course Grid */}
+      {/* Course grid */}
       <div className="grid grid-cols-2 gap-[40px] max-xl:gap-[30px] max-lg:grid-cols-1">
-        {filteredCourses.map((course, index) => (
-          <div
-            key={index}
-            className="bg-white border border-[#191a23] border-solid rounded-[45px] shadow-[0px_5px_0px_0px_#191a23] overflow-hidden flex flex-col"
-          >
-            {/* Course Image Placeholder */}
-            <div
-              className="relative h-[200px] flex items-center justify-center"
-              style={{ background: gradients[course.category] || gradients.lang }}
+        {filteredCourses.map((course) => {
+          const tone = tones[course.tone];
+          const Glyph = glyphMap[course.glyph];
+          return (
+            <article
+              key={course.title}
+              className="lift bg-white border border-[#0a4a29] border-solid rounded-[26px] shadow-[0px_5px_0px_0px_#0a4a29] overflow-hidden flex flex-col"
             >
-              <span
-                className={cn(
-                  "absolute top-[20px] left-[20px] px-[14px] py-[6px] rounded-[7px] font-medium text-[14px]",
-                  tagColors[course.tag] || "bg-[#F8D9CB] text-[#C44F2A]"
-                )}
+              {/* Cover — typographic panel in the brand triad */}
+              <div
+                className="relative flex h-[190px] items-center justify-end overflow-hidden pr-[36px] max-sm:pr-[20px]"
+                style={{ backgroundColor: tone.bg }}
               >
-                {course.tag}
-              </span>
-              <span className="absolute top-[20px] right-[20px] w-[34px] h-[34px] rounded-full bg-white flex items-center justify-center shadow-[0px_2px_8px_rgba(0,0,0,0.1)]">
-                <HeartIcon />
-              </span>
-            </div>
-
-            {/* Course Content */}
-            <div className="flex flex-col gap-[16px] p-[34px] max-xl:p-[25px] flex-1">
-              <h3 className="font-medium text-[22px] leading-[1.27] text-black">
-                {course.title}
-              </h3>
-
-              {/* Meta */}
-              <div className="flex items-center gap-[16px] text-[14px] text-[#898989]">
-                <span className="flex items-center gap-[6px]">
-                  <BookIcon /> {course.lessons} lessons
-                </span>
-                <span className="flex items-center gap-[6px]">
-                  <ClockIcon /> {course.hours}h
-                </span>
-                <span className="flex items-center gap-[4px] text-[#EFA73A]">
-                  <StarIcon /> {course.rating}
-                </span>
-              </div>
-
-              {/* Price & CTA */}
-              <div className="flex items-center justify-between mt-auto pt-[16px] border-t border-[#191a23]">
-                <div className="flex items-baseline gap-[8px]">
-                  <span className="font-medium text-[24px] text-black">{course.price}</span>
-                  <span className="text-[16px] text-[#898989] line-through">{course.originalPrice}</span>
-                </div>
-                <a
-                  href="#contact"
-                  className="flex items-center gap-[6px] font-medium text-[16px] text-[#C44F2A] no-underline"
+                <span
+                  className={cn(
+                    "absolute top-[18px] left-[20px] px-[12px] py-[5px] rounded-[7px] font-medium text-[13.5px]",
+                    tone.tagClass
+                  )}
                 >
-                  Enrol <ArrowIcon />
-                </a>
+                  {course.tag}
+                </span>
+                {/* Oversized short-code, editorial */}
+                <span
+                  className="pointer-events-none absolute -bottom-[14px] left-[16px] select-none text-[86px]/[1] font-medium tracking-[-0.04em] opacity-[0.14]"
+                  style={{ color: tone.ink }}
+                  aria-hidden
+                >
+                  {course.tag.split(" ")[0]}
+                </span>
+                <Glyph
+                  ink={tone.ink}
+                  accent={tone.accent}
+                  className="h-[150px] w-auto shrink-0"
+                />
               </div>
-            </div>
-          </div>
-        ))}
+
+              {/* Body */}
+              <div className="flex flex-col gap-[14px] p-[30px] max-xl:p-[24px] flex-1">
+                <h3 className="font-medium text-[22px]/[1.25] text-[#0a4a29]">
+                  {course.title}
+                </h3>
+
+                <div className="flex items-center gap-[16px] text-[14px] text-[#58645c]">
+                  <span className="flex items-center gap-[6px]">
+                    <BookIcon /> {course.lessons} lessons
+                  </span>
+                  <span className="flex items-center gap-[6px]">
+                    <ClockIcon /> {course.hours}h
+                  </span>
+                  <span className="flex items-center gap-[5px] font-medium text-[#0a4a29]">
+                    <StarIcon /> {course.rating}
+                  </span>
+                </div>
+
+                <div className="mt-auto flex items-center justify-between border-t border-[#dde6e0] pt-[16px]">
+                  <div className="flex items-baseline gap-[8px]">
+                    <span className="font-medium text-[24px] text-[#0a4a29]">{course.price}</span>
+                    <span className="text-[15px] text-[#58645c] line-through">
+                      {course.originalPrice}
+                    </span>
+                  </div>
+                  <a
+                    href="#contact"
+                    className="group/enroll flex items-center gap-[8px] rounded-[12px] border border-[#0a4a29] px-[18px] py-[8px] font-medium text-[15px] text-[#0a4a29] no-underline transition-colors duration-300 hover:bg-[#056839] hover:border-[#056839] hover:text-white"
+                  >
+                    Enroll <ArrowIcon />
+                  </a>
+                </div>
+              </div>
+            </article>
+          );
+        })}
       </div>
 
-      {/* CTA */}
-      <div className="flex justify-center mt-[40px]">
+      <div className="flex justify-center mt-[48px]">
         <Button variant="primary" className="py-[19px] px-[35px]">
           Explore all 320 courses
         </Button>

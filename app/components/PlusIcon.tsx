@@ -25,12 +25,12 @@ export default function PlusIcon({ isExpanded, className }: PlusIconProps) {
           cx="29"
           cy="29"
           r="28"
-          fill="#F3F3F3"
-          stroke="#191a23"
+          fill="#ffffff"
+          stroke="#0a4a29"
           strokeWidth="1"
         />
         <g
-          stroke="#191A23"
+          stroke="#0a4a29"
           strokeWidth="5.64"
           strokeLinecap="butt"
           className={cn(

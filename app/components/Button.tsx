@@ -30,10 +30,10 @@ export default function Button({
     "group relative inline-flex items-center overflow-hidden rounded-[14px] shrink-0 font-normal text-[20px] text-center cursor-pointer transition-transform duration-300 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:scale-[1.06] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 px-[35px] py-[20px] max-xl:px-[25px] max-xl:py-[15px] max-sm:px-[20px] max-sm:py-[10px] leading-[28px]";
 
   const variantStyles = {
-    primary: "bg-[#191a23] text-white hover:bg-[#2a2b35]",
+    primary: "bg-[#0a4a29] text-white hover:bg-[#0d5e34]",
     secondary:
-      "border border-[#191a23] border-solid text-black hover:bg-[#f5f5f5]",
-    tertiary: "bg-[#b9ff66] text-black hover:bg-[#a8e55a]",
+      "border border-[#0a4a29] border-solid text-black hover:bg-[#f5f5f5]",
+    tertiary: "bg-[#056839] text-white hover:bg-[#0a4a29]",
   };
 
   const combinedClassName = cn(baseStyles, variantStyles[variant], className);

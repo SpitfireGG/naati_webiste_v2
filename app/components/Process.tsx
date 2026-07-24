@@ -27,7 +27,7 @@ const processItems: ProcessItem[] = [
     number: "03",
     title: "Choose your courses",
     description:
-      "Browse 320+ courses and live classes, then enrol in the programs that match your goal. Self-paced with lifetime access, plus live classes whenever you want extra guidance.",
+      "Browse 320+ courses and live classes, then enroll in the programs that match your goal. Self-paced with lifetime access, plus live classes whenever you want extra guidance.",
   },
   {
     number: "04",

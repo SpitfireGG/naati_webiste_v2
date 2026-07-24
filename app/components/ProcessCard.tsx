@@ -55,8 +55,8 @@ export default function ProcessCard({
   return (
     <div
       className={cn(
-        "border border-[#191a23] border-solid transition-colors duration-300 flex flex-col items-start overflow-clip px-[59px] max-xl:px-[40px] max-sm:px-[30px] py-[40px] max-xl:py-[30px] max-sm:py-[20px] relative rounded-[45px] shadow-[0px_5px_0px_0px_#191a23] shrink-0 w-full max-w-[1234px] cursor-pointer",
-        isExpanded ? "bg-[#b9ff66]" : "bg-[#f3f3f3]",
+        "border border-[#0a4a29] border-solid transition-colors duration-300 flex flex-col items-start overflow-clip px-[59px] max-xl:px-[40px] max-sm:px-[30px] py-[40px] max-xl:py-[30px] max-sm:py-[20px] relative rounded-[45px] shadow-[0px_5px_0px_0px_#0a4a29] shrink-0 w-full max-w-[1234px] cursor-pointer",
+        isExpanded ? "bg-[#056839]" : "bg-[#e8f6ee]",
         className
       )}
       data-name="Card"
@@ -74,7 +74,10 @@ export default function ProcessCard({
         data-name="Content"
       >
         <div
-          className="content-stretch flex font-medium gap-[25px] items-center leading-[normal] relative flex-1 text-black"
+          className={cn(
+            "content-stretch flex font-medium gap-[25px] items-center leading-[normal] relative flex-1 transition-colors duration-300",
+            isExpanded ? "text-white" : "text-black"
+          )}
           data-name="Label"
         >
           <p className="relative shrink-0 text-[60px] max-xl:text-[50px] max-sm:text-[30px] font-medium">
@@ -107,9 +110,9 @@ export default function ProcessCard({
               data-name="Divider"
               aria-hidden="true"
             >
-              <div className="absolute inset-[-1px_0_0_0] border-t border-[#191a23]"></div>
+              <div className="absolute inset-[-1px_0_0_0] border-t border-white/30"></div>
             </div>
-            <p className="font-normal h-auto leading-[normal] relative shrink-0 text-[18px] text-black w-full whitespace-pre-wrap pb-[14px] max-xl:pb-[10px] max-sm:pb-[5px]">
+            <p className="font-normal h-auto leading-[normal] relative shrink-0 text-[18px] text-white/90 w-full whitespace-pre-wrap pb-[14px] max-xl:pb-[10px] max-sm:pb-[5px]">
               {description}
             </p>
           </div>
